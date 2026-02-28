@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─────────────────────────────────────────────── */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-VariableFont_wght.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Design Tokens ─────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* Deep luxury dark palette */
+    --background: 0.08 0 0;
+    --foreground: 0.96 0.01 90;
+    --card: 0.11 0.003 60;
+    --card-foreground: 0.92 0.01 90;
+    --popover: 0.13 0.003 60;
+    --popover-foreground: 0.92 0.01 90;
+
+    /* Gold primary */
+    --primary: 0.78 0.12 85;
+    --primary-foreground: 0.08 0 0;
+
+    /* Muted dark surfaces */
+    --secondary: 0.14 0.003 60;
+    --secondary-foreground: 0.78 0.12 85;
+    --muted: 0.14 0.003 60;
+    --muted-foreground: 0.55 0.02 80;
+
+    /* Gold accent */
+    --accent: 0.78 0.12 85;
+    --accent-foreground: 0.08 0 0;
+
+    /* Functional */
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.96 0 0;
+    --border: 0.22 0.01 80;
+    --input: 0.18 0.005 80;
+    --ring: 0.78 0.12 85;
+
+    /* Charts */
+    --chart-1: 0.78 0.12 85;
+    --chart-2: 0.65 0.09 85;
+    --chart-3: 0.5 0.06 85;
+    --chart-4: 0.35 0.03 85;
+    --chart-5: 0.22 0.01 85;
+
+    /* Sidebar */
+    --sidebar: 0.1 0 0;
+    --sidebar-foreground: 0.92 0.01 90;
+    --sidebar-primary: 0.78 0.12 85;
+    --sidebar-primary-foreground: 0.08 0 0;
+    --sidebar-accent: 0.15 0.003 60;
+    --sidebar-accent-foreground: 0.78 0.12 85;
+    --sidebar-border: 0.22 0.01 80;
+    --sidebar-ring: 0.78 0.12 85;
+
+    /* Custom HIRS tokens */
+    --gold: 0.78 0.12 85;
+    --gold-dim: 0.58 0.09 85;
+    --gold-bright: 0.88 0.15 88;
+    --obsidian: 0.07 0 0;
+    --obsidian-lift: 0.11 0.003 60;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ─── Custom Utility Classes ────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: "Playfair Display", serif;
+  }
+
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+
+  .text-gold-bright {
+    color: oklch(var(--gold-bright));
+  }
+
+  .text-gold-dim {
+    color: oklch(var(--gold-dim));
+  }
+
+  .bg-obsidian {
+    background-color: oklch(var(--obsidian));
+  }
+
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+
+  .border-gold-dim {
+    border-color: oklch(var(--gold-dim));
+  }
+
+  .hirs-brand-title {
+    font-family: "Playfair Display", serif;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    color: oklch(var(--gold));
+  }
+
+  .hirs-subtitle {
+    font-family: "Satoshi", sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: oklch(var(--gold-dim));
+  }
+
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      oklch(var(--gold-dim)),
+      oklch(var(--gold)),
+      oklch(var(--gold-dim)),
+      transparent
+    );
+  }
+
+  .gold-glow {
+    box-shadow:
+      0 0 20px oklch(var(--gold) / 0.15),
+      0 0 40px oklch(var(--gold) / 0.08);
+  }
+
+  .gold-glow-text {
+    text-shadow: 0 0 30px oklch(var(--gold) / 0.4);
+  }
+
+  .luxury-card {
+    background-color: oklch(var(--card));
+    border: 1px solid oklch(var(--border));
+  }
+
+  .luxury-card:hover {
+    border-color: oklch(var(--gold-dim));
+  }
+}
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes pulse-gold {
+  0%, 100% {
+    box-shadow:
+      0 0 0 0 oklch(var(--gold) / 0),
+      0 0 15px oklch(var(--gold) / 0.1);
+  }
+  50% {
+    box-shadow:
+      0 0 0 12px oklch(var(--gold) / 0.05),
+      0 0 30px oklch(var(--gold) / 0.2);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 3s ease-in-out infinite;
+}
+
+.animate-breathe {
+  animation: breathe 3.5s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 1.2s ease forwards;
+}
+
+/* Staggered delays */
+.delay-200 { animation-delay: 200ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-800 { animation-delay: 800ms; }
+.delay-1000 { animation-delay: 1000ms; }
+
+/* Initial hidden state for staggered animations */
+.opacity-0-init {
+  opacity: 0;
+}
